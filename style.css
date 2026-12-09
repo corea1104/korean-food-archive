@@ -1,0 +1,268 @@
+:root {
+  --primary: #2d5a27;
+  --primary-light: #eef5ed;
+  --text-main: #222222;
+  --text-sub: #555555;
+  --border: #e2e6e1;
+  --bg: #f9faf8;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Malgun Gothic", sans-serif;
+  background-color: var(--bg);
+  color: var(--text-main);
+  line-height: 1.6;
+}
+
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* 헤더 */
+.site-header {
+  background-color: #ffffff;
+  border-bottom: 1px solid var(--border);
+  padding: 36px 0 28px;
+  text-align: center;
+}
+
+.site-header h1 {
+  font-size: 1.75rem;
+  color: var(--primary);
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  color: var(--text-sub);
+  font-size: 1rem;
+  margin-bottom: 16px;
+}
+
+.trust-badges {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.trust-badges span {
+  background-color: var(--primary-light);
+  color: var(--primary);
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 20px;
+}
+
+/* 운영 원칙 박스 */
+.policy-box {
+  background-color: #ffffff;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--primary);
+  border-radius: 8px;
+  padding: 18px 20px;
+  margin-top: 24px;
+}
+
+.policy-box h2 {
+  font-size: 1.05rem;
+  margin-bottom: 6px;
+  color: var(--primary);
+}
+
+.policy-box p {
+  font-size: 0.9rem;
+  color: var(--text-sub);
+}
+
+/* 필터 및 제보 버튼 */
+.controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 24px 0 16px;
+}
+
+.filter-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.filter-btn {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  padding: 7px 14px;
+  border-radius: 6px;
+  font-size: 0.88rem;
+  cursor: pointer;
+  color: var(--text-main);
+}
+
+.filter-btn.active {
+  background: var(--primary);
+  color: #ffffff;
+  border-color: var(--primary);
+  font-weight: 600;
+}
+
+.report-btn {
+  background: #ffffff;
+  border: 1px solid var(--primary);
+  color: var(--primary);
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 7px 14px;
+  border-radius: 6px;
+}
+
+/* 단일 애드센스 배너 영역 */
+.ad-slot {
+  background: #ffffff;
+  border: 1px dashed #cbd2c9;
+  border-radius: 8px;
+  padding: 12px;
+  margin: 16px 0 24px;
+  text-align: center;
+  position: relative;
+}
+
+.ad-label {
+  display: inline-block;
+  font-size: 0.7rem;
+  color: #888;
+  margin-bottom: 4px;
+}
+
+.ad-placeholder {
+  min-height: 90px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #777;
+  font-size: 0.85rem;
+}
+
+/* 제품 카드 그리드 */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 18px;
+}
+
+.product-card {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.category-tag {
+  background: var(--primary-light);
+  color: var(--primary);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 4px;
+}
+
+.verify-date {
+  font-size: 0.78rem;
+  color: #888888;
+}
+
+.product-card h3 {
+  font-size: 1.08rem;
+  margin-bottom: 12px;
+}
+
+.ingredients-box {
+  background: #f4f6f3;
+  padding: 10px 12px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  margin-bottom: 12px;
+}
+
+.review-note {
+  font-size: 0.86rem;
+  color: var(--text-sub);
+  margin-bottom: 16px;
+}
+
+.maker-link {
+  display: block;
+  text-align: center;
+  background: var(--primary);
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 10px;
+  border-radius: 6px;
+}
+
+/* 가이드 섹션 */
+.guide-section {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 24px;
+  margin-top: 36px;
+}
+
+.guide-section h2 {
+  font-size: 1.15rem;
+  margin-bottom: 12px;
+  color: var(--primary);
+}
+
+.guide-section ul {
+  padding-left: 18px;
+  font-size: 0.9rem;
+  color: var(--text-sub);
+}
+
+.guide-section li {
+  margin-bottom: 8px;
+}
+
+/* 푸터 */
+.site-footer {
+  margin-top: 48px;
+  padding: 28px 0;
+  border-top: 1px solid var(--border);
+  background: #ffffff;
+  font-size: 0.82rem;
+  color: #777777;
+}
+
+.footer-links {
+  margin-top: 10px;
+}
+
+.footer-links a {
+  color: #555555;
+  text-decoration: none;
+}
