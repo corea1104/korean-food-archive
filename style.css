@@ -251,19 +251,51 @@ body {
 
 /* 푸터 */
 .site-footer {
-  margin-top: 48px;
-  padding: 28px 0;
+  margin-top: 56px;
+  padding: 36px 0 44px;
   border-top: 1px solid var(--border);
   background: #ffffff;
-  font-size: 0.82rem;
-  color: #777777;
+  font-size: 0.83rem;
+  color: #666666;
+  line-height: 1.7;
+}
+
+.footer-brand {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 8px;
+}
+
+.footer-notice {
+  max-width: 820px;
+  color: #666666;
 }
 
 .footer-links {
-  margin-top: 10px;
+  margin-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
 }
 
 .footer-links a {
-  color: #555555;
+  color: #333333;
+  font-weight: 600;
   text-decoration: none;
+}
+
+.footer-links a:hover {
+  text-decoration: underline;
+}
+
+.footer-links .divider {
+  color: #cccccc;
+}
+
+.copyright {
+  margin-top: 12px;
+  font-size: 0.78rem;
+  color: #999999;
 }
