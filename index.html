@@ -14,7 +14,7 @@
   <header class="site-header">
     <div class="container">
       <h1>국산모아</h1>
-      <p class="subtitle">주원료부터 소금·설탕·전분 등 부재료까지 전성분<strong>100% 국내산</strong>만 직접 확인해 기록합니다.</p>
+      <p class="subtitle">주원료부터 소금·설탕·전분 등 부재료까지 전성분 <strong>100% 국내산</strong>만 직접 확인해 기록합니다.</p>
       <div class="trust-badges">
         <span>제휴 링크(수수료) 없음</span>
         <span>제조사 공식 직링크만 연결</span>
@@ -23,31 +23,31 @@
     </div>
   </header>
 
-<main class="container">
-  <!-- 카테고리 필터 & 제보 버튼 (검수 기준 박스 위로 이동) -->
+  <main class="container">
+    <!-- 카테고리 필터 & 제보 버튼 -->
     <section class="controls">
       <div class="filter-buttons" id="filterButtons">
-        <button class="filter-btn active" data-category="all">전체 보기</button>
-        <button class="filter-btn" data-category="oil">기름·깨</button>
-        <button class="filter-btn" data-category="sauce">전통장류</button>
-        <button class="filter-btn" data-category="snack">떡·한과·간식</button>
-        <button class="filter-btn" data-category="tea">차·착즙음료</button>
+        <button type="button" class="filter-btn active" data-category="all">전체 보기</button>
+        <button type="button" class="filter-btn" data-category="oil">기름·깨</button>
+        <button type="button" class="filter-btn" data-category="sauce">전통장류</button>
+        <button type="button" class="filter-btn" data-category="snack">떡·한과·간식</button>
+        <button type="button" class="filter-btn" data-category="tea">차·착즙음료</button>
       </div>
       <!-- 구글폼 또는 Tally 제보 링크로 교체 -->
       <a href="#report-guide" class="report-btn">+ 100% 국산 먹거리 제보하기</a>
     </section>
 
-    <!-- 검수 원칙 안내 (애드센스 고유 콘텐츠 & 신뢰도 확보용) -->
+    <!-- 검수 원칙 안내 -->
     <section class="policy-box" id="policy-box">
       <h2>검수 기준 및 운영 원칙</h2>
       <p>
-        주원료뿐 아니라 소금, 설탕, 물엿, 식용유, 전분 등 부재료까지 포장지 ‘원재료명 및 함량’ 표기상 모두 국내산으로 확인된 먹거리만 기록합니다. 
-        다만 법령상 일부 원료는 원산지 표시 대상에서 제외되거나 순위·비율에 따라 표기가 생략될 수 있으므로, 표기만으로 모든 미량 원료의 원산지를 단정하기 어려운 경우는 제외하거나 별도로 안내합니다. 
+        주원료뿐 아니라 소금, 설탕, 물엿, 식용유, 전분 등 부재료까지 포장지 ‘원재료명 및 함량’ 표기상 모두 국내산으로 확인된 먹거리만 기록합니다.
+        다만 법령상 일부 원료는 원산지 표시 대상에서 제외되거나 순위·비율에 따라 표기가 생략될 수 있으므로, 표기만으로 모든 미량 원료의 원산지를 단정하기 어려운 경우는 제외하거나 별도로 안내합니다.
         상업적 이해관계 없이 제조사 공식 판매처 링크만 안내하며, 표기 원산지는 기재된 검수일 기준입니다.
       </p>
     </section>
 
-    <!-- [구글 애드센스 단일 광고 슬롯 1개] 첫 화면 유효 노출 최적화 위치 -->
+    <!-- [구글 애드센스 단일 광고 슬롯 1개] -->
     <section class="ad-slot" aria-label="광고 영역">
       <span class="ad-label">AD</span>
       <div class="ad-placeholder">
@@ -55,13 +55,44 @@
         구글 애드센스 단일 배너 광고 영역 (1슬롯)
       </div>
     </section>
-  
-<!-- 검증 제품 리스트 (products.json 데이터를 JS로 렌더링) -->
+
+    <!-- 검증 제품 리스트 (products.json 데이터를 JS로 렌더링) -->
     <section class="product-grid" id="productGrid" aria-live="polite">
       <p class="loading-text">검증된 국산 먹거리 목록을 불러오는 중입니다...</p>
     </section>
 
-<!-- products.json 로드 및 카테고리 필터 스크립트 -->
+    <!-- 원재료 표기 읽는 법 가이드 -->
+    <section class="guide-section" id="report-guide">
+      <h2>부재료까지 100% 국산 먹거리 구별하는 3가지 체크포인트</h2>
+      <ul>
+        <li><strong>1. 소금과 당류 확인:</strong> 주원료가 국내산이어도 정제염·호주산 천일염이나 수입 원당 기반 설탕·물엿이 들어간 경우가 많습니다. '천일염(국내산)', '조청(쌀:국내산)' 표기를 확인하세요.</li>
+        <li><strong>2. 식용유지와 전분 확인:</strong> 튀기거나 볶는 간식류는 팜유·카놀라유·옥수수전분이 수입산인 경우가 대부분입니다.</li>
+        <li><strong>3. 리셀러 대신 제조사 표기 대조:</strong> 오픈마켓 판매자 페이지는 이전 버전 성분표가 남아 있을 수 있으므로 반드시 제조사 공식몰의 최신 한글표시사항을 대조합니다.</li>
+      </ul>
+    </section>
+  </main>
+
+  <!-- 하단 푸터 -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-brand">국산모아</div>
+      <p class="footer-notice">
+        <strong>면책 및 이용 안내:</strong> 국산모아에 등록된 모든 원재료 정보는 각 제품에 표기된 검수 기준일의 제조사 공식 한글표시사항을 바탕으로 작성되었습니다.
+        제조사 사정에 따라 원재료 및 부재료의 원산지가 변경될 수 있으므로, 구매 전 제조사 공식 판매처의 최신 표시사항을 반드시 다시 확인하시기 바랍니다.
+        국산모아는 어떠한 입점비나 제휴 판매 수수료를 받지 않으며, 통신판매중개자가 아니므로 상품 거래와 관련된 책임은 각 제조사 및 판매처에 있습니다.
+      </p>
+      <div class="footer-links">
+        <a href="./privacy.html">개인정보처리방침</a>
+        <span class="divider">·</span>
+        <a href="#policy-box">검수 기준 안내</a>
+        <span class="divider">·</span>
+        <span>제보 및 문의: corea1104@gmail.com</span>
+      </div>
+      <p class="copyright">© 2026 국산모아. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- products.json 로드 및 카테고리 필터 스크립트 -->
   <script>
     const productGrid = document.getElementById('productGrid');
     const filterButtons = document.querySelectorAll('.filter-btn');
@@ -69,7 +100,6 @@
     let allProducts = [];
     let currentCategory = 'all';
 
-    // XSS 및 태그 깨짐 방지를 위한 텍스트 이스케이프 함수
     function escapeHTML(str = '') {
       return String(str)
         .replace(/&/g, '&amp;')
@@ -79,7 +109,6 @@
         .replace(/'/g, '&#39;');
     }
 
-    // 외부 URL 프로토콜 안전성 확인 (http/https만 허용)
     function safeURL(url = '') {
       try {
         const parsed = new URL(url, window.location.origin);
@@ -156,60 +185,5 @@
 
     loadProducts();
   </script>
-
-    <!-- 원재료 표기 읽는 법 가이드 (검색 유입 SEO 및 애드센스 텍스트 분량 확보용) -->
-    <section class="guide-section" id="report-guide">
-      <h2>부재료까지 100% 국산 먹거리 구별하는 3가지 체크포인트</h2>
-      <ul>
-        <li><strong>1. 소금과 당류 확인:</strong> 주원료가 국내산이어도 정제염·호주산 천일염이나 수입 원당 기반 설탕·물엿이 들어간 경우가 많습니다. '천일염(국내산)', '조청(쌀:국내산)' 표기를 확인하세요.</li>
-        <li><strong>2. 식용유지와 전분 확인:</strong> 튀기거나 볶는 간식류는 팜유·카놀라유·옥수수전분이 수입산인 경우가 대부분입니다.</li>
-        <li><strong>3. 리셀러 대신 제조사 표기 대조:</strong> 오픈마켓 판매자 페이지는 이전 버전 성분표가 남아 있을 수 있으므로 반드시 제조사 공식몰의 최신 한글표시사항을 대조합니다.</li>
-      </ul>
-    </section>
-
-  </main>
-
-<!-- 하단 푸터 -->
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-brand">국산모아</div>
-      <p class="footer-notice">
-        <strong>면책 및 이용 안내:</strong> 국산모아에 등록된 모든 원재료 정보는 각 제품에 표기된 검수 기준일의 제조사 공식 한글표시사항을 바탕으로 작성되었습니다. 
-        제조사 사정에 따라 원재료 및 부재료의 원산지가 변경될 수 있으므로, 구매 전 제조사 공식 판매처의 최신 표시사항을 반드시 다시 확인하시기 바랍니다. 
-        국산모아는 어떠한 입점비나 제휴 판매 수수료를 받지 않으며, 통신판매중개자가 아니므로 상품 거래와 관련된 책임은 각 제조사 및 판매처에 있습니다.
-      </p>
-      <div class="footer-links">
-        <a href="./privacy.html">개인정보처리방침</a>
-        <span class="divider">·</span>
-        <a href="#policy-box">검수 기준 안내</a>
-        <span class="divider">·</span>
-        <span>제보 및 문의: corea1104@gmail.com</span>
-      </div>
-      <p class="copyright">© 2026 국산모아. All rights reserved.</p>
-    </div>
-  </footer>
-
-  <!-- 카테고리 필터 작동 스크립트 -->
-  <script>
-    const buttons = document.querySelectorAll('.filter-btn');
-    const cards = document.querySelectorAll('.product-card');
-
-    buttons.forEach(btn => {
-      btn.addEventListener('click', () => {
-        buttons.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        const category = btn.dataset.category;
-
-        cards.forEach(card => {
-          if (category === 'all' || card.dataset.category === category) {
-            card.style.display = 'flex';
-          } else {
-            card.style.display = 'none';
-          }
-        });
-      });
-    });
-  </script>
-
 </body>
 </html>
