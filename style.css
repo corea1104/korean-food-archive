@@ -386,6 +386,9 @@ body {
   .site-header h1 {
     font-size: 1.85rem;
   }
+  .controls {
+    gap: 14px;
+  }
   .product-grid {
     grid-template-columns: 1fr;
   }
