@@ -57,67 +57,106 @@
       </div>
     </section>
 
-    <!-- 검증 제품 리스트 -->
-    <section class="product-grid" id="productGrid">
-
-      <!-- 샘플 카드 1 -->
-      <article class="product-card" data-category="oil">
-        <div class="card-top">
-          <span class="category-tag">기름·깨</span>
-          <span class="verify-date">검수일: 2026.12.01</span>
-        </div>
-        <h3>[샘플] OO영농조합 저온압착 국산 생들기름</h3>
-        <div class="ingredients-box">
-          <strong>전성분 표기:</strong> 들깨 100%(국내산)
-        </div>
-        <p class="review-note">
-          <strong>검수 코멘트:</strong> 수입산 들깨 혼합이나 향미유 첨가 없이 단일 품종 국내산 들깨만을 저온 압착해 착유한 제품입니다. 
-          원재료 표기사항 상 부재료가 전혀 없는 단일 원물 가공식품으로, 개봉 후 냉장 보관이 권장됩니다.
-        </p>
-        <a href="https://example.com" target="_blank" rel="noopener noreferrer" class="maker-link">
-          제조사 공식 판매처 확인하기 →
-        </a>
-      </article>
-
-      <!-- 샘플 카드 2 -->
-      <article class="product-card" data-category="sauce">
-        <div class="card-top">
-          <span class="category-tag">전통장류</span>
-          <span class="verify-date">검수일: 2026.12.03</span>
-        </div>
-        <h3>[샘플] OO전통식품 국산 쌀조청 전통 고추장</h3>
-        <div class="ingredients-box">
-          <strong>전성분 표기:</strong> 고춧가루 25%(국내산), 찹쌀 22%(국내산), 메주가루 12%(대두 100% 국내산), 조청(쌀 100% 국내산), 천일염(국내산), 정제수
-        </div>
-        <p class="review-note">
-          <strong>검수 코멘트:</strong> 일반 시판 고추장에 흔히 들어가는 수입 옥수수 전분 물엿과 수입산 천일염·주정을 배제하고, 
-          국내산 쌀로 고아낸 조청과 신안산 천일염만을 사용해 단맛과 염도를 맞춘 전통 방식 고추장입니다.
-        </p>
-        <a href="https://example.com" target="_blank" rel="noopener noreferrer" class="maker-link">
-          제조사 공식 판매처 확인하기 →
-        </a>
-      </article>
-
-      <!-- 샘플 카드 3 -->
-      <article class="product-card" data-category="snack">
-        <div class="card-top">
-          <span class="category-tag">떡·한과·간식</span>
-          <span class="verify-date">검수일: 2026.12.05</span>
-        </div>
-        <h3>[샘플] OO방앗간 무설탕 국산 현미 떡뻥</h3>
-        <div class="ingredients-box">
-          <strong>전성분 표기:</strong> 유기농 현미 99.5%(국내산), 천일염 0.5%(국내산)
-        </div>
-        <p class="review-note">
-          <strong>검수 코멘트:</strong> 수입산 원당(설탕)이나 팽창제, 합성향료 없이 국내산 현미와 극소량의 국내산 천일염만으로 열과 압력을 이용해 구워낸 간식입니다. 
-          아이 첫 간식이나 담백한 곡물 간식을 찾는 가정에 적합합니다.
-        </p>
-        <a href="https://example.com" target="_blank" rel="noopener noreferrer" class="maker-link">
-          제조사 공식 판매처 확인하기 →
-        </a>
-      </article>
-
+<!-- 검증 제품 리스트 (products.json 데이터를 JS로 렌더링) -->
+    <section class="product-grid" id="productGrid" aria-live="polite">
+      <p class="loading-text">검증된 국산 먹거리 목록을 불러오는 중입니다...</p>
     </section>
+
+<!-- products.json 로드 및 카테고리 필터 스크립트 -->
+  <script>
+    const productGrid = document.getElementById('productGrid');
+    const filterButtons = document.querySelectorAll('.filter-btn');
+
+    let allProducts = [];
+    let currentCategory = 'all';
+
+    // XSS 및 태그 깨짐 방지를 위한 텍스트 이스케이프 함수
+    function escapeHTML(str = '') {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // 외부 URL 프로토콜 안전성 확인 (http/https만 허용)
+    function safeURL(url = '') {
+      try {
+        const parsed = new URL(url, window.location.origin);
+        if (parsed.protocol === 'http:' || parsed.protocol === 'https:') {
+          return parsed.href;
+        }
+      } catch (e) {
+        return '#';
+      }
+      return '#';
+    }
+
+    function renderProducts(category) {
+      const filtered = category === 'all'
+        ? allProducts
+        : allProducts.filter(item => item.category === category);
+
+      if (filtered.length === 0) {
+        productGrid.innerHTML = '<p class="empty-text">해당 카테고리에 등록된 제품이 아직 없습니다.</p>';
+        return;
+      }
+
+      productGrid.innerHTML = filtered.map(item => {
+        const safeHref = safeURL(item.url);
+        const imageBlock = item.image
+          ? `<div class="card-image"><img src="${escapeHTML(item.image)}" alt="${escapeHTML(item.name)}" loading="lazy" /></div>`
+          : '';
+
+        return `
+          <article class="product-card" data-category="${escapeHTML(item.category)}">
+            ${imageBlock}
+            <div class="card-top">
+              <span class="category-tag">${escapeHTML(item.categoryLabel || item.category)}</span>
+              <span class="verify-date">검수일: ${escapeHTML(item.verifiedDate)}</span>
+            </div>
+            <h3>${escapeHTML(item.name)}</h3>
+            <div class="ingredients-box">
+              <strong>전성분 표기:</strong> ${escapeHTML(item.ingredients)}
+            </div>
+            <p class="review-note">
+              <strong>검수 코멘트:</strong> ${escapeHTML(item.note)}
+            </p>
+            <a href="${safeHref}" target="_blank" rel="noopener noreferrer" class="maker-link">
+              제조사 공식 판매처 확인하기 →
+            </a>
+          </article>
+        `;
+      }).join('');
+    }
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentCategory = btn.dataset.category;
+        renderProducts(currentCategory);
+      });
+    });
+
+    async function loadProducts() {
+      try {
+        const response = await fetch('./products.json', { cache: 'no-store' });
+        if (!response.ok) {
+          throw new Error('products.json을 불러오지 못했습니다.');
+        }
+        const data = await response.json();
+        allProducts = Array.isArray(data) ? data : [];
+        renderProducts(currentCategory);
+      } catch (error) {
+        productGrid.innerHTML =
+          '<p class="error-text">제품 데이터를 불러오는 중 문제가 발생했습니다. GitHub Pages 접속 주소에서 확인해 주세요.</p>';
+      }
+    }
+
+    loadProducts();
+  </script>
 
     <!-- 원재료 표기 읽는 법 가이드 (검색 유입 SEO 및 애드센스 텍스트 분량 확보용) -->
     <section class="guide-section" id="report-guide">
