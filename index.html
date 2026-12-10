@@ -23,19 +23,8 @@
     </div>
   </header>
 
-  <main class="container">
-
-    <!-- 검수 원칙 안내 (애드센스 고유 콘텐츠 & 신뢰도 확보용) -->
-    <section class="policy-box">
-      <h2>검수 기준 및 운영 원칙</h2>
-      <p>
-        주원료뿐 아니라 소금, 설탕, 물엿, 식용유, 전분 등 부재료까지 포장지 ‘원재료명 및 함량’ 표기상 모두 국내산으로 확인된 먹거리만 기록합니다. 
-        다만 법령상 일부 원료는 원산지 표시 대상에서 제외되거나 순위·비율에 따라 표기가 생략될 수 있으므로, 표기만으로 모든 미량 원료의 원산지를 단정하기 어려운 경우는 제외하거나 별도로 안내합니다. 
-        상업적 이해관계 없이 제조사 공식 판매처 링크만 안내하며, 표기 원산지는 기재된 검수일 기준입니다.
-      </p>
-    </section>
-
-    <!-- 카테고리 필터 & 제보 버튼 -->
+<main class="container">
+  <!-- 카테고리 필터 & 제보 버튼 (검수 기준 박스 위로 이동) -->
     <section class="controls">
       <div class="filter-buttons" id="filterButtons">
         <button class="filter-btn active" data-category="all">전체 보기</button>
@@ -48,6 +37,16 @@
       <a href="#report-guide" class="report-btn">+ 100% 국산 먹거리 제보하기</a>
     </section>
 
+    <!-- 검수 원칙 안내 (애드센스 고유 콘텐츠 & 신뢰도 확보용) -->
+    <section class="policy-box" id="policy-box">
+      <h2>검수 기준 및 운영 원칙</h2>
+      <p>
+        주원료뿐 아니라 소금, 설탕, 물엿, 식용유, 전분 등 부재료까지 포장지 ‘원재료명 및 함량’ 표기상 모두 국내산으로 확인된 먹거리만 기록합니다. 
+        다만 법령상 일부 원료는 원산지 표시 대상에서 제외되거나 순위·비율에 따라 표기가 생략될 수 있으므로, 표기만으로 모든 미량 원료의 원산지를 단정하기 어려운 경우는 제외하거나 별도로 안내합니다. 
+        상업적 이해관계 없이 제조사 공식 판매처 링크만 안내하며, 표기 원산지는 기재된 검수일 기준입니다.
+      </p>
+    </section>
+
     <!-- [구글 애드센스 단일 광고 슬롯 1개] 첫 화면 유효 노출 최적화 위치 -->
     <section class="ad-slot" aria-label="광고 영역">
       <span class="ad-label">AD</span>
@@ -56,7 +55,7 @@
         구글 애드센스 단일 배너 광고 영역 (1슬롯)
       </div>
     </section>
-
+  
 <!-- 검증 제품 리스트 (products.json 데이터를 JS로 렌더링) -->
     <section class="product-grid" id="productGrid" aria-live="polite">
       <p class="loading-text">검증된 국산 먹거리 목록을 불러오는 중입니다...</p>
