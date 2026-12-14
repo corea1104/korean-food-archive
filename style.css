@@ -84,27 +84,6 @@ body {
   border-radius: 999px;
 }
 
-/* 검수 기준 및 운영 원칙 박스 */
-.policy-box {
-  background-color: var(--card-bg);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 20px 22px;
-  margin-top: 16px;
-  box-shadow: var(--shadow-sm);
-}
-
-.policy-box h2 {
-  font-size: 1.05rem;
-  margin-bottom: 6px;
-  color: var(--primary);
-}
-
-.policy-box p {
-  font-size: 0.9rem;
-  color: var(--text-sub);
-}
-
 /* 필터 및 제보 버튼 영역 */
 .controls {
   display: flex;
@@ -159,6 +138,59 @@ body {
 
 .report-btn:hover {
   background: #ebe0c9;
+}
+
+/* 실시간 검색창 */
+.search-bar-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 12px 0 4px;
+}
+
+.search-input {
+  flex: 1;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 0.9rem;
+  color: var(--text-main);
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.search-input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(62, 107, 82, 0.12);
+}
+
+.result-count {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--primary);
+  white-space: nowrap;
+}
+
+/* 검수 기준 및 운영 원칙 박스 */
+.policy-box {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px 22px;
+  margin-top: 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+.policy-box h2 {
+  font-size: 1.05rem;
+  margin-bottom: 6px;
+  color: var(--primary);
+}
+
+.policy-box p {
+  font-size: 0.9rem;
+  color: var(--text-sub);
 }
 
 /* 단일 구글 애드센스 광고 슬롯 */
