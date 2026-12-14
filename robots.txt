@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://corea1104.github.io/korean-food-archive/sitemap.xml
