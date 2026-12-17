@@ -412,16 +412,76 @@ body {
 }
 
 @media (max-width: 600px) {
+  .container {
+    padding: 0 14px;
+  }
+
   .site-header {
-    padding: 30px 0 24px;
+    padding: 24px 0 18px;
   }
+
   .site-header h1 {
-    font-size: 1.85rem;
+    font-size: 1.7rem;
   }
+
+  .subtitle {
+    font-size: 0.9rem;
+    margin-bottom: 12px;
+  }
+
+  .trust-badges span {
+    font-size: 0.75rem;
+    padding: 4px 10px;
+  }
+
+  /* 모바일 카테고리 한 줄 가로 스크롤 */
   .controls {
-    gap: 14px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    margin: 16px 0 8px;
   }
+
+  .filter-buttons {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .filter-btn {
+    flex-shrink: 0;
+    padding: 9px 14px;
+    font-size: 0.85rem;
+  }
+
+  .report-btn {
+    text-align: center;
+    padding: 10px 14px;
+  }
+
+  .search-bar-wrap {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+  }
+
+  .search-input {
+    font-size: 16px; /* 아이폰 사파리 자동 줌인 방지 */
+    padding: 11px 14px;
+  }
+
+  .result-count {
+    text-align: right;
+  }
+
   .product-grid {
     grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .maker-link {
+    padding: 13px 12px;
+    font-size: 0.92rem;
   }
 }
